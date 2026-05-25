@@ -1,0 +1,12 @@
+# Test-time dependencies. Not needed at runtime; install only when
+# developing or running the test suite.
+#
+#   pip install -r requirements-dev.txt
+#
+# Includes the production deps via -r requirements.txt so a single
+# command brings the whole dev environment up.
+
+-r requirements.txt
+
+pytest>=8.0
+pytest-asyncio>=0.23

@@ -1,0 +1,36 @@
+# Cookies / login secrets - never commit
+.session-token.txt
+.session-token
+.session-curl.txt
+*.session-token*
+
+# Export output (real data, can be large, not source)
+chatgpt-export/
+test-export/
+*-export/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.uv-cache/
+.pytest_cache/
+.mypy_cache/
+
+# Test / exploration artifacts that may contain real cookies
+pw-test-profile/
+**/pw-test-profile/
+test-bridge-cookies.txt
+test-playwright-cookies.txt
+*.bridge-mirror.tmp
+
+# Internal release-prep docs (HANDOFF, IMPROVEMENT_PLAN, etc.); kept
+# in the working tree for the maintainer, never shipped publicly.
+_internal/
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+*.swp

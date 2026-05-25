@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT Export - Cookie Bridge",
+  "version": "0.1.0",
+  "description": "Reads chatgpt.com cookies on demand for the local chatgpt_export.py script. Reads only chatgpt.com cookies; talks only to localhost. Audit the source in chrome-cookie-bridge/.",
+  "permissions": ["cookies", "alarms", "storage"],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "http://127.0.0.1:47821/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ChatGPT Cookie Bridge",
+    "default_icon": {
+      "16": "icon-16.png",
+      "48": "icon-48.png"
+    }
+  },
+  "icons": {
+    "16": "icon-16.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  }
+}

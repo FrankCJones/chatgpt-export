@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ChatGPT Cookie Bridge</title>
+  <style>
+    /* Compact, system-native, no remote fonts. */
+    body {
+      width: 320px;
+      margin: 0;
+      padding: 14px 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #1f2328;
+      background: #ffffff;
+    }
+    h3 {
+      margin: 0 0 10px 0;
+      font-size: 15px;
+      color: #2ea043;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      margin: 4px 0;
+    }
+    .row .k { color: #57606a; }
+    .row .v { font-weight: 500; }
+    .v.ok { color: #1a7f37; }
+    .v.err { color: #d1242f; }
+    .v.muted { color: #8b949e; }
+    button {
+      margin-top: 12px;
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #d0d7de;
+      background: #f6f8fa;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button:hover { background: #eef0f3; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    code {
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: 11px;
+      background: #f6f8fa;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    .hint { color: #8b949e; font-size: 11px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h3>ChatGPT Cookie Bridge</h3>
+
+  <div class="row">
+    <span class="k">Listener:</span>
+    <span class="v" id="listener">checking…</span>
+  </div>
+  <div class="row">
+    <span class="k">Last sync:</span>
+    <span class="v" id="last-sync">never</span>
+  </div>
+  <div class="row">
+    <span class="k">Cookies sent:</span>
+    <span class="v" id="last-count">—</span>
+  </div>
+  <div class="row" id="error-row" style="display:none">
+    <span class="k">Last error:</span>
+    <span class="v err" id="last-error"></span>
+  </div>
+
+  <button id="sync-now">Sync now</button>
+
+  <div class="hint">
+    Endpoint: <code>http://127.0.0.1:47821</code><br>
+    Reads only chatgpt.com cookies. Source in <code>chrome-cookie-bridge/</code>.
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
